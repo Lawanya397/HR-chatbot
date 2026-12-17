@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Policy Assistant</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Nexora Technologies</h1>
+        
+    </header>
+
+    <!-- DROPDOWN MENU -->
+    <nav class="menu-bar">
+        <div class="menu-dropdown">
+
+            <button type="button"
+                    class="dropdown-btn"
+                    id="dropdownBtn"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+                ☰ Menu ▼
+            </button>
+
+            <div class="dropdown-content" id="dropdownContent">
+                <button type="button" data-page="home">Home</button>
+                <button type="button" data-page="handbook">Handbook</button>
+                <button type="button" data-page="chatbot">Chatbot</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section id="homeSection">
+            <div class="home-welcome">
+                <h2>Welcome to HR Policy Assistant!</h2>
+                <p>Your trusted guide to HR policies, anytime, anywhere.</p>
+            </div>
+
+            <div class="company-image">
+                <img src="/static/companyimage.jpg" alt="Company Building">
+            </div>
+        </section>
+
+        <!-- HANDBOOK PAGE -->
+        <section id="handbookSection" hidden>
+            <h2>HR Policy Handbook</h2>
+            <p class="welcome">
+                Welcome! You can read the complete HR Policy Handbook below.
+            </p>
+
+            <!-- A4 PDF VIEWER -->
+            <div class="pdf-wrapper">
+                <iframe src="/handbook#view=FitH"
+                        class="pdf-viewer"
+                        title="HR Policy Handbook"></iframe>
+            </div>
+        </section>
+
+        
+        <section id="chatbotSection" hidden>
+            <h2>Welcome to HR Policy Assistant!</h2>
+
+            <div class="welcome-card">
+                <p>Hello! I am your HR Policy Assistant.</p>
+                <p>You can ask me any questions related to the HR Policy Handbook.</p>
+                <p>I will find the relevant information from the handbook and provide you with an answer.</p>
+            </div>
+
+            <div class="chat-container">
+
+                <label for="question">Enter Your Question</label>
+                <textarea id="question"
+                          placeholder="Type your HR policy question here..."></textarea>
+
+                <button type="button" id="submitBtn" onclick="askQuestion()">
+                    Submit Question
+                </button>
+
+                <label for="answer">Chatbot Answer</label>
+                <textarea id="answer"
+                          placeholder="Your answer will appear here..."
+                          readonly></textarea>
+
+                <p id="sourcePages"></p>
+                <p id="errorMessage"></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Powered by Python | FastAPI | RAG | Ollama
+    </footer>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+
+</html>
